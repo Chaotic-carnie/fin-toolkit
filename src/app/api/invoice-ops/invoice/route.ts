@@ -18,6 +18,7 @@ type RequestBody = {
   pdfBase64?: unknown;
   pdfName?: unknown;
   poRecords?: unknown;
+  poSource?: unknown;
   previousInvoices?: unknown;
 };
 
@@ -249,7 +250,7 @@ export async function POST(request: Request) {
           "Matching invoice to the approved purchase-order dataset.",
         );
         const evaluation = evaluateInvoice(invoice, poRecords, [
-          ...DEMO_PRIOR_INVOICES,
+          ...(body.poSource === "csv" ? [] : DEMO_PRIOR_INVOICES),
           ...previousInvoices,
         ]);
         emit(

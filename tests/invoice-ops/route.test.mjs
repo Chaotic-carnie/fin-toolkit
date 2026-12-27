@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import {
   DEMO_CASES,
   DEMO_PURCHASE_ORDERS,
+  DEMO_PRIOR_INVOICES,
 } from "../../src/lib/invoice-ops/invoice.ts";
 import { validatePDF } from "../../src/lib/invoice-ops/pdf.ts";
 
@@ -20,6 +21,8 @@ const hooks = registerHooks({
   },
 });
 const { POST } = await import("../../src/app/api/invoice-ops/invoice/route.ts");
+const { SAMPLE_DATASET, csvDataset, orderContext } =
+  await import("../../src/lib/invoice-ops/dataset.ts");
 hooks.deregister();
 
 const body = {
@@ -110,15 +113,22 @@ test("PDF envelope accepts all synthetic fixtures and rejects corrupt or oversiz
     assert.throws(() => validatePDF(bad, "a.pdf"));
 });
 
+const limitedCSV = readFileSync(
+  new URL("./fixtures/limited-po.csv", import.meta.url),
+  "utf8",
+);
+async function runWithOrders(dataset, invoice, history = []) {
+  const response = await submit({ invoice, ...orderContext(dataset, history) });
+  const final = (await events(response)).at(-1);
+  assert.equal(final.stage, "complete", final.details);
+  return { datasetId: dataset.id, evaluation: final.data.evaluation };
+}
+
 test("custom CSV replaces bundled balance in the streamed decision", async () => {
-  const { parse } = await import("csv-parse/browser/esm/sync");
-  const orders = parse(
-    readFileSync(new URL("./fixtures/limited-po.csv", import.meta.url), "utf8"),
-    { columns: true },
+  const { evaluation: result } = await runWithOrders(
+    await csvDataset(limitedCSV),
+    body.invoice,
   );
-  const result = (
-    await events(await submit({ ...body, poRecords: orders }))
-  ).at(-1).data.evaluation;
   assert.equal(result.availableAmount, 750);
   assert.equal(result.decision, "REVIEW");
   assert.equal(result.variance, 500);
@@ -144,4 +154,72 @@ test("replays decisions for duplicates and partial balances without sharing stat
   assert.equal(next.decision, "REVIEW");
   assert.equal(next.availableAmount, 200);
   assert.equal((await run(invoice)).availableAmount, 3000);
+});
+
+test("switching between CSV and sample orders isolates balances and duplicates in both directions", async () => {
+  const csv = await csvDataset(limitedCSV);
+  const partial = { ...body.invoice, invoiceNumber: "CUSTOM-001", amount: 500 };
+  const first = await runWithOrders(csv, partial);
+  assert.equal(first.evaluation.decision, "APPROVE");
+
+  // Restore sample orders. Both datasets use PO-1001.
+  const restored = await runWithOrders(SAMPLE_DATASET, body.invoice, [first]);
+  assert.equal(restored.evaluation.availableAmount, 1250);
+  assert.equal(restored.evaluation.decision, "APPROVE");
+  const sameNumber = await runWithOrders(SAMPLE_DATASET, partial, [first]);
+  assert.equal(sameNumber.evaluation.decision, "APPROVE");
+
+  // Re-import after a reload. Only the CSV approval consumes its balance.
+  const history = JSON.parse(JSON.stringify([first, restored]));
+  const reloaded = await csvDataset(limitedCSV);
+  const next = await runWithOrders(
+    reloaded,
+    { ...body.invoice, amount: 250 },
+    history,
+  );
+  assert.equal(next.evaluation.availableAmount, 250);
+  assert.equal(next.evaluation.decision, "APPROVE");
+  const repeat = await runWithOrders(reloaded, partial, history);
+  assert.equal(repeat.evaluation.decision, "REJECT");
+  assert.ok(repeat.evaluation.findings.some((f) => f.code === "DUPLICATE"));
+});
+
+test("CSV history follows normalized rows and ignores changed or unidentified datasets", async () => {
+  const other = "PO-9000,Delta Logistics,USD,300,0,true";
+  const [header, row] = limitedCSV.trim().split(/\r?\n/);
+  const original = await csvDataset([header, row, other].join("\n"));
+  const reordered = await csvDataset(
+    [header, other, row.replace("1250", "1250.00")].join("\r\n"),
+  );
+  const changed = await csvDataset(
+    [header, row.replace("1250", "2500"), other].join("\n"),
+  );
+  const first = await runWithOrders(original, { ...body.invoice, amount: 500 });
+  assert.equal(orderContext(reordered, [first]).previousInvoices.length, 1);
+  assert.equal(orderContext(changed, [first]).previousInvoices.length, 0);
+  assert.equal(
+    orderContext(original, [{ evaluation: first.evaluation }]).previousInvoices
+      .length,
+    0,
+  );
+  const next = await runWithOrders(changed, body.invoice, [first]);
+  assert.equal(next.evaluation.decision, "APPROVE");
+  assert.equal(next.evaluation.availableAmount, 2000);
+});
+
+test("seeded duplicate checks apply only to sample orders", async () => {
+  const invoice = {
+    ...body.invoice,
+    invoiceNumber: DEMO_PRIOR_INVOICES[0].invoiceNumber,
+    amount: 500,
+  };
+  assert.equal(
+    (await runWithOrders(SAMPLE_DATASET, invoice)).evaluation.decision,
+    "REJECT",
+  );
+  assert.equal(
+    (await runWithOrders(await csvDataset(limitedCSV), invoice)).evaluation
+      .decision,
+    "APPROVE",
+  );
 });

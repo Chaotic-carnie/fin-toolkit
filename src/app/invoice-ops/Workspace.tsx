@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { parse } from "csv-parse/browser/esm/sync";
+import {
+  SAMPLE_DATASET,
+  csvDataset,
+  orderContext,
+  type OrderDataset,
+} from "~/lib/invoice-ops/dataset";
 import {
   APPROVED_VENDORS,
   MAX_RUNS,
   DEMO_CASES,
   DEMO_PURCHASE_ORDERS,
   type Invoice,
-  type PurchaseOrder,
   type Evaluation,
-  validatePORecords,
 } from "~/lib/invoice-ops/invoice";
 import {
   ArrowRight,
@@ -40,6 +43,8 @@ type SavedRun = {
   id: string;
   time: string;
   source: string;
+  datasetId?: string;
+  datasetLabel?: string;
   evaluation: Evaluation;
   steps: StepEvent[];
 };
@@ -184,9 +189,7 @@ export default function WorkflowStudioPage() {
   const [invoice, setInvoice] = useState<Invoice>({
     ...DEMO_CASES[0]!.invoice,
   });
-  const [poRecords, setPORecords] =
-    useState<PurchaseOrder[]>(DEMO_PURCHASE_ORDERS);
-  const [poSource, setPOSource] = useState("Bundled example dataset");
+  const [dataset, setDataset] = useState<OrderDataset | null>(SAMPLE_DATASET);
   const [pdf, setPDF] = useState<File | null>(null);
   const [accessCode, setAccessCode] = useState("");
   const [events, setEvents] = useState<StepEvent[]>([]);
@@ -230,24 +233,11 @@ export default function WorkflowStudioPage() {
     if (!file) return;
     resetOutput();
     setReading(true);
-    setPORecords([]);
-    setPOSource("Choose a valid CSV or restore the sample data.");
+    setDataset(null);
     try {
       if (file.size > 250_000) throw new Error("PO CSV limit is 250 KB.");
-      const parsed = parse(await file.text(), {
-        bom: true,
-        columns: (names: string[]) => {
-          if (new Set(names).size !== names.length)
-            throw new Error("Duplicate CSV column names.");
-          return names;
-        },
-        skip_empty_lines: true,
-        trim: true,
-      });
-      const validated = validatePORecords(parsed);
-      if (!validated.length) throw new Error("The PO dataset is empty.");
-      setPORecords(validated);
-      setPOSource(`${file.name} (${validated.length} purchase orders)`);
+      const uploaded = await csvDataset(await file.text());
+      setDataset({ ...uploaded, label: file.name + " · " + uploaded.label });
       setError("");
     } catch (problem) {
       setError(
@@ -273,6 +263,7 @@ export default function WorkflowStudioPage() {
   };
 
   const startRun = async () => {
+    if (!dataset) return;
     setRunning(true);
     setError("");
     setResult(null);
@@ -281,16 +272,7 @@ export default function WorkflowStudioPage() {
     let output: Evaluation | null = null;
     let timeline: StepEvent[] = [];
     try {
-      const body: Record<string, unknown> = {
-        poRecords,
-        previousInvoices: history.map((item) => ({
-          vendorName: item.evaluation.invoice.vendorName,
-          invoiceNumber: item.evaluation.invoice.invoiceNumber,
-          poNumber: item.evaluation.invoice.poNumber,
-          amount: item.evaluation.invoice.amount,
-          decision: item.evaluation.decision,
-        })),
-      };
+      const body: Record<string, unknown> = orderContext(dataset, history);
       if (mode === "pdf") {
         if (!accessCode.trim()) throw new Error("Enter the PDF access code.");
         if (!pdf) throw new Error("Choose a PDF invoice first.");
@@ -340,6 +322,8 @@ export default function WorkflowStudioPage() {
       const completeOutput: Evaluation = output;
       const newRun: SavedRun = {
         id: crypto.randomUUID(),
+        datasetId: dataset.id,
+        datasetLabel: dataset.label,
         time: new Date().toISOString(),
         source:
           mode === "pdf"
@@ -379,14 +363,14 @@ export default function WorkflowStudioPage() {
     setPDF(null);
     setMode("sample");
     selectCase(DEMO_CASES[0]!.id);
-    setPORecords(DEMO_PURCHASE_ORDERS);
-    setPOSource("Bundled example dataset");
+    setDataset(SAMPLE_DATASET);
     try {
       sessionStorage.removeItem(HISTORY_KEY);
     } catch {
       /* storage disabled */
     }
   };
+  const selectedRun = history.find((run) => run.id === activeRun);
   const exportReport = () => {
     if (result)
       saveFile(
@@ -394,7 +378,9 @@ export default function WorkflowStudioPage() {
         JSON.stringify(
           {
             runId: activeRun,
-            source: history.find((run) => run.id === activeRun)?.source,
+            source: selectedRun?.source,
+            datasetId: selectedRun?.datasetId,
+            datasetLabel: selectedRun?.datasetLabel,
             evaluation: result,
             timeline: events,
           },
@@ -606,7 +592,14 @@ export default function WorkflowStudioPage() {
                   <p className="text-xs font-semibold">
                     2. Purchase-order data
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-400">{poSource}</p>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    {dataset
+                      ? dataset.label +
+                        " · " +
+                        dataset.orders.length +
+                        " orders"
+                      : "Choose a valid CSV or restore sample orders."}
+                  </p>
                 </div>
                 <button
                   onClick={exportPOCSV}
@@ -632,8 +625,7 @@ export default function WorkflowStudioPage() {
                 className="text-xs text-blue-300"
                 onClick={() => {
                   resetOutput();
-                  setPORecords(DEMO_PURCHASE_ORDERS);
-                  setPOSource("Bundled example dataset");
+                  setDataset(SAMPLE_DATASET);
                 }}
               >
                 Restore sample orders
@@ -650,9 +642,7 @@ export default function WorkflowStudioPage() {
               </p>
             )}
             <button
-              disabled={
-                running || !poRecords.length || history.length >= MAX_RUNS
-              }
+              disabled={running || !dataset || history.length >= MAX_RUNS}
               onClick={() => void startRun()}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-black tracking-wide text-white transition-colors hover:bg-blue-500 disabled:cursor-wait disabled:opacity-50"
             >
@@ -714,6 +704,10 @@ export default function WorkflowStudioPage() {
             </div>
             {result && (
               <>
+                <p className="text-xs text-slate-400">
+                  Orders used for this decision ·{" "}
+                  {selectedRun?.datasetLabel ?? "Unknown dataset"}
+                </p>
                 <DecisionCard evaluation={result} />
                 <button
                   onClick={exportReport}
@@ -742,9 +736,9 @@ export default function WorkflowStudioPage() {
             </button>
           </div>
           <p className="mb-3 text-xs text-slate-400">
-            This tab keeps up to {MAX_RUNS} decisions. Repeated vendor and
-            invoice numbers are rejected. Approvals reduce the available balance
-            by PO number. Clear the session before switching datasets.
+            This tab keeps up to {MAX_RUNS} decisions across all datasets.
+            Duplicate checks and PO balances use only the selected orders.
+            Reimporting the same orders restores their history.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[550px] text-left text-xs">
@@ -753,6 +747,7 @@ export default function WorkflowStudioPage() {
                   <th className="p-3">When</th>
                   <th className="p-3">Invoice</th>
                   <th className="p-3">Input</th>
+                  <th className="p-3">PO dataset</th>
                   <th className="p-3">Decision</th>
                   <th className="p-3">Inspect</th>
                 </tr>
@@ -770,6 +765,9 @@ export default function WorkflowStudioPage() {
                       {item.evaluation.invoice.invoiceNumber || "(missing)"}
                     </td>
                     <td className="p-3 text-slate-400">{item.source}</td>
+                    <td className="p-3 text-slate-400">
+                      {item.datasetLabel ?? "Unscoped · report only"}
+                    </td>
                     <td className="p-3">
                       <span
                         className={`rounded-full border px-2 py-1 text-[11px] font-bold ${badgeClass(item.evaluation.decision)}`}
