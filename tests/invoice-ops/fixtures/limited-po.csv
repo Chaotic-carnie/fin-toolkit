@@ -1,0 +1,2 @@
+poNumber,vendorName,currency,authorizedAmount,alreadyInvoiced,approved
+PO-1001,Northwind Office Supply,USD,1250,500,true
