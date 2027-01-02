@@ -9,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function InvoiceOps() {
-  return <Workspace />;
+  return (
+    <Workspace
+      assisted={Boolean(
+        process.env.OPENAI_API_KEY && process.env.WORKFLOW_DEMO_TOKEN?.trim(),
+      )}
+    />
+  );
 }
