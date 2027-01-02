@@ -1,0 +1,8 @@
+# Preserve the upstream distribution bytes in binary patches.
+*.wasm binary
+*.gz binary
+*.min.mjs binary
+tesseract-core-lstm.mjs binary
+*.ttf binary
+*.pfb binary
+wasm/openjpeg_nowasm_fallback.js binary

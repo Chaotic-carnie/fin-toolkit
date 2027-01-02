@@ -1,0 +1,9 @@
+InvoiceOps uses the following self-hosted runtime assets.
+
+PDF.js 5.6.205 from pdfjs-dist supplies pdf.min.mjs, pdf.worker.min.mjs, standard_fonts and wasm. Original license texts are in pdfjs-LICENSE.txt and the corresponding subfolders. The generated OpenJPEG JavaScript fallback has one leading comment to identify it as compiled vendor code for TypeScript.
+
+Tesseract.js 7.0.0 supplies the browser ESM bundle and worker. Tesseract.js-core 7.0.0 supplies the portable LSTM-only JavaScript loader and WebAssembly module. The JavaScript distributions use .mjs filenames here. Their licenses and bundle notices are included.
+
+The English model is 4.0.0_best_int/eng.traineddata.gz from @tesseract.js-data/eng 1.0.0 (https://github.com/naptha/tessdata). The package declares MIT. The Tesseract model originates from the English trained data distributed by the Tesseract project under Apache 2.0. See core-LICENSE.txt.
+
+The integration in read.mjs loads these files from this directory. The OCR worker and English model load only when a page needs recognition.

@@ -1,4 +1,7 @@
 import { validatePDF } from "~/lib/invoice-ops/pdf";
+import { checkedBook } from "~/lib/invoice-ops/book";
+import { capture } from "~/lib/invoice-ops/capture";
+import { checkedHistory, decide } from "~/lib/invoice-ops/decision";
 import { timingSafeEqual } from "node:crypto";
 import {
   MAX_RUNS,
@@ -14,6 +17,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type RequestBody = {
+  version?: unknown;
+  id?: unknown;
+  book?: unknown;
+  manual?: unknown;
+  lines?: unknown;
+  hash?: unknown;
   invoice?: unknown;
   pdfBase64?: unknown;
   pdfName?: unknown;
@@ -194,6 +203,63 @@ export async function POST(request: Request) {
       try {
         emit("intake", "Reading input and selecting the processing route.");
         const body = await readBody(request);
+        if (body.version === 2) {
+          if (typeof body.id !== "string" || !/^R\d{3}$/.test(body.id))
+            throw Error("Invalid run ID.");
+          const book = checkedBook(body.book);
+          const history = checkedHistory(body.previousInvoices);
+          let source;
+          if ("pdfBase64" in body || "pdfName" in body) {
+            if ("manual" in body || "lines" in body)
+              throw Error("Choose a single input method.");
+            const fields = await extractPDF(
+              body.pdfBase64,
+              body.pdfName,
+              request.headers.get("x-workflow-access-code") ?? "",
+              () =>
+                emit("extraction", "Sending the PDF to the authorized model."),
+            );
+            source = capture(
+              {
+                manual: {
+                  vendor: fields.vendorName,
+                  number: fields.invoiceNumber,
+                  date: fields.invoiceDate,
+                  po: fields.poNumber,
+                  currency: fields.currency,
+                  gross: String(fields.amount ?? ""),
+                },
+              },
+              true,
+            );
+          } else {
+            emit(
+              "extraction",
+              body.manual !== undefined
+                ? "Reading manually entered values."
+                : "Locating fields and line items in the document text.",
+            );
+            source = capture(body);
+          }
+          emit(
+            "normalization",
+            source.issues.length ? source.issues.join(" ") : source.taxNote,
+          );
+          emit(
+            "matching",
+            "Checking " +
+              book.orders.length +
+              " orders and " +
+              history.length +
+              " prior decisions.",
+          );
+          const decision = decide(body.id, source, book, history);
+          emit("controls", decision.checks.map((c) => c.title).join(" · "));
+          emit("complete", decision.entry.status + " · " + decision.headline, {
+            decision,
+          });
+          return;
+        }
         const poRecords = validatePORecords(body.poRecords);
         if (!poRecords.length)
           throw new Error("A purchase-order dataset is required.");

@@ -1,0 +1,175 @@
+{
+  "vendors": [
+    {
+      "id": "VEN-101",
+      "name": "Northline Industrial",
+      "status": "APPROVED",
+      "aliases": [
+        "Northline Industrial LLC"
+      ]
+    },
+    {
+      "id": "VEN-102",
+      "name": "Vale Office Supply",
+      "status": "APPROVED",
+      "aliases": [
+        "Vale Office Supply Inc."
+      ]
+    },
+    {
+      "id": "VEN-103",
+      "name": "Harbor Freight Services",
+      "status": "APPROVED",
+      "aliases": [
+        "Harbor Freight Services LLC"
+      ]
+    },
+    {
+      "id": "VEN-104",
+      "name": "Cedar IT Services",
+      "status": "APPROVED",
+      "aliases": [
+        "Cedar IT Services Inc."
+      ]
+    },
+    {
+      "id": "VEN-105",
+      "name": "Juniper Packaging",
+      "status": "APPROVED",
+      "aliases": [
+        "Juniper Packaging LLC"
+      ]
+    },
+    {
+      "id": "VEN-106",
+      "name": "Ridgeview Electrical",
+      "status": "BLOCKED",
+      "aliases": [
+        "Ridgeview Electrical LLC"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "PO-1001",
+      "vendor": "VEN-101",
+      "currency": "USD",
+      "value": 110000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1002",
+      "vendor": "VEN-102",
+      "currency": "USD",
+      "value": 64800,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 400,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1003",
+      "vendor": "VEN-103",
+      "currency": "USD",
+      "value": 120000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": true,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1004",
+      "vendor": "VEN-104",
+      "currency": "USD",
+      "value": 88000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1005",
+      "vendor": "VEN-105",
+      "currency": "USD",
+      "value": 66000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1006",
+      "vendor": "VEN-105",
+      "currency": "USD",
+      "value": 66000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1007",
+      "vendor": "VEN-101",
+      "currency": "USD",
+      "value": 10000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 500,
+      "basisPoints": 100
+    },
+    {
+      "id": "PO-1008",
+      "vendor": "VEN-106",
+      "currency": "USD",
+      "value": 25000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 0,
+      "basisPoints": 0
+    },
+    {
+      "id": "PO-1009",
+      "vendor": "VEN-102",
+      "currency": "USD",
+      "value": 18000,
+      "opening": 18000,
+      "state": "CLOSED",
+      "split": false,
+      "cap": 0,
+      "basisPoints": 0
+    },
+    {
+      "id": "PO-1010",
+      "vendor": "VEN-103",
+      "currency": "EUR",
+      "value": 32000,
+      "opening": 0,
+      "state": "OPEN",
+      "split": false,
+      "cap": 0,
+      "basisPoints": 0
+    },
+    {
+      "id": "PO-1011",
+      "vendor": "VEN-103",
+      "currency": "USD",
+      "value": 50000,
+      "opening": 15000,
+      "state": "OPEN",
+      "split": true,
+      "cap": 300,
+      "basisPoints": 100
+    }
+  ]
+}

@@ -1,0 +1,1431 @@
+.ioDesk {
+  --bg: #090f17;
+  --plate: #111a25;
+  --panel: #141f2b;
+  --edge: #283646;
+  --muted: #9bafc3;
+  --text: #f1f5fa;
+  --mint: #66e3c0;
+  --teal: #153631;
+  --amber: #ffca78;
+  --red: #ff979f;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font:
+    14px/1.5 var(--font-geist-sans),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.012em;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.ioDesk * {
+  box-sizing: border-box;
+}
+.ioDesk button.quickrun {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ioDesk .work button.quickrun {
+    display: flex;
+    order: -1;
+    flex: none;
+    min-height: 44px;
+  }
+  .ioDesk .work aside {
+    order: -2;
+  }
+  .ioDesk .work button.run {
+    display: none;
+  }
+  .ioDesk .work .ready {
+    margin-top: 12px;
+  }
+}
+.ioDesk :is(h1, h2, h3, strong, b) {
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ioDesk h1 {
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+.ioDesk h2 {
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  margin: 15px 0 6px;
+}
+.ioDesk h3 {
+  font-size: 15px;
+  margin: 20px 0 6px;
+}
+.ioDesk p,
+.ioDesk .muted,
+.ioDesk small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  display: block;
+}
+.ioDesk small {
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.ioDesk svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.85;
+  flex: none;
+}
+.ioDesk :is(button, a) {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+.ioDesk button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+.ioDesk :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.ioDesk :is(button, a):not(:disabled):hover {
+  color: white;
+  background: #233448;
+}
+.ioDesk .top {
+  height: 68px;
+  padding: 0 max(24px, calc((100vw - 1560px) / 2));
+  border-bottom: 1px solid var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: #0d151f;
+  flex: none;
+}
+.ioDesk .brand,
+.ioDesk .right,
+.ioDesk .top nav,
+.ioDesk .buttons,
+.ioDesk .resultbuttons,
+.ioDesk .resultHead,
+.ioDesk .processing,
+.ioDesk .dialoghead,
+.ioDesk .filters,
+.ioDesk .pageHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ioDesk .brand {
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -1px;
+  gap: 0;
+}
+.ioDesk .brand span:first-child {
+  width: 34px;
+  height: 34px;
+  background: var(--mint);
+  color: #0b2426;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.ioDesk .brand span:first-child svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.25;
+}
+.ioDesk .brand span:last-child {
+  color: var(--mint);
+}
+.ioDesk .top nav {
+  gap: 4px;
+  height: 100%;
+}
+.ioDesk .top nav button,
+.ioDesk .right :is(button, a) {
+  padding: 10px 15px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+.ioDesk .top nav button[aria-current] {
+  background: #1d3036;
+  color: var(--mint);
+}
+.ioDesk .top nav b {
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: white;
+  background: #304254;
+}
+.ioDesk .top nav button:nth-child(3) b {
+  background: #543b24;
+  color: var(--amber);
+}
+.ioDesk .right {
+  gap: 4px;
+}
+.ioDesk .right button {
+  padding: 9px;
+}
+.ioDesk .right a {
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  border-left: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 3px 0 3px 16px;
+  margin-left: 6px;
+}
+.ioDesk .content {
+  overflow: auto;
+  flex: 1;
+  scrollbar-color: #364655 transparent;
+  scrollbar-width: thin;
+}
+.ioDesk .work {
+  max-width: 1608px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: clamp(230px, 20vw, 290px) minmax(0, 1fr) clamp(
+      356px,
+      30vw,
+      457px
+    );
+  gap: 20px;
+  padding: 22px 24px 24px;
+  height: 100%;
+  min-height: 620px;
+}
+.ioDesk .work > * {
+  min-width: 0;
+  min-height: 0;
+}
+.ioDesk .work aside,
+.ioDesk .output,
+.ioDesk .manual {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #334656 transparent;
+}
+.ioDesk .work aside {
+  padding: 3px 6px 1px 0;
+  display: flex;
+  flex-direction: column;
+}
+.ioDesk aside > * {
+  flex: none;
+}
+.ioDesk .asideHead p {
+  margin-top: 4px;
+}
+.ioDesk .inputs {
+  margin: 20px 0 12px;
+}
+.ioDesk .dropzone {
+  display: flex;
+  width: 100%;
+  min-height: 87px;
+  border: 1px dashed #456172;
+  background: #101d29;
+  border-radius: 12px;
+  gap: 13px;
+  text-align: left;
+}
+.ioDesk .dropzone svg {
+  width: 24px;
+  height: 24px;
+  color: var(--mint);
+}
+.ioDesk .dropzone:hover {
+  border-color: var(--mint);
+}
+.ioDesk .manualBtn {
+  font-size: 13px;
+  width: 100%;
+  padding: 10px 0;
+  margin-top: 5px;
+  color: #c4d2df;
+}
+.ioDesk .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+.ioDesk .cases {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0 auto;
+}
+.ioDesk .cases button,
+.ioDesk .book {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  color: #cbd8e5;
+  padding: 12px;
+  border: 1px solid transparent;
+  font-weight: 550;
+  border-radius: 11px;
+}
+.ioDesk .cases button svg,
+.ioDesk .book svg {
+  color: #89a1b8;
+  width: 19px;
+  height: 19px;
+}
+.ioDesk .cases button > :last-child,
+.ioDesk .book > :last-child {
+  margin-left: auto;
+  width: 15px;
+}
+.ioDesk .cases button em {
+  font-style: normal;
+  text-align: center;
+  padding: 2px 0;
+  border-radius: 5px;
+  background: #243343;
+  color: #b8c9da;
+  font-size: 11px;
+}
+.ioDesk .cases button[aria-pressed="true"] {
+  background: #122e2e;
+  border-color: #245d56;
+  color: var(--mint);
+}
+.ioDesk .cases button[aria-pressed="true"] svg {
+  color: var(--mint);
+}
+.ioDesk .cases button[aria-pressed="true"] small {
+  color: #a4c9c4;
+}
+.ioDesk .book {
+  background: var(--plate);
+  border-color: var(--edge);
+  font-size: 13px;
+  margin-top: 16px;
+}
+.ioDesk .panel {
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--plate);
+  color: var(--text);
+}
+.ioDesk .sourcePane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+.ioDesk .bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 16px;
+  color: #aebfd0;
+  font-size: 12px;
+  height: 52px;
+  flex: none;
+}
+.ioDesk .bar strong {
+  margin: 0 auto 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #deebf6;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ioDesk .bar button {
+  padding: 6px;
+}
+.ioDesk .vline {
+  width: 1px;
+  height: 18px;
+  background: #354659;
+  margin: 0 4px;
+}
+.ioDesk .paperwell {
+  background-color: #1a2634;
+  background-image: radial-gradient(#304153 0.75px, transparent 0.9px);
+  background-size: 15px 15px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 7%;
+  border-block: 1px solid var(--edge);
+  scrollbar-width: thin;
+  scrollbar-color: #526174 transparent;
+}
+.ioDesk .sheet {
+  position: relative;
+  flex: none;
+  margin: auto;
+  background: white;
+  box-shadow: 0 10px 26px #040b1655;
+  border-radius: 3px;
+}
+.ioDesk .sheet img {
+  width: 100%;
+  display: block;
+  border-radius: 3px;
+}
+.ioDesk .highlight {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 2px;
+  outline: 2px solid #03866f;
+  outline-offset: 4px;
+  background: #5cebc747;
+  box-shadow:
+    0 0 0 4px #5cebc747,
+    0 0 0 100vmax #162d4726;
+  clip-path: inset(-7px);
+}
+.ioDesk .bottom {
+  height: auto;
+  min-height: 42px;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+.ioDesk .bottom > span,
+.ioDesk .bottom > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.ioDesk .bottom > div {
+  flex: none;
+}
+.ioDesk .bottom svg {
+  width: 15px;
+}
+.ioDesk .sequence {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--edge);
+  padding: 5px;
+  gap: 3px;
+}
+.ioDesk .sequence button {
+  padding: 8px 5px;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 6px;
+  flex: auto;
+}
+.ioDesk .sequence b {
+  border-radius: 50%;
+  background: #2b3b4d;
+  font-size: 11px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ioDesk .sequence button[aria-pressed="true"] {
+  color: var(--mint);
+  background: var(--teal);
+}
+.ioDesk .sequence [aria-pressed="true"] b {
+  color: #0b2923;
+  background: var(--mint);
+}
+.ioDesk .center,
+.ioDesk .empty {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  padding: 35px;
+  gap: 12px;
+}
+.ioDesk .center > svg,
+.ioDesk .empty > svg {
+  height: 32px;
+  width: 32px;
+  color: var(--mint);
+}
+.ioDesk .output,
+.ioDesk .manual {
+  padding: clamp(18px, 1.8vw, 28px);
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+.ioDesk .live {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ioDesk .dot {
+  background: var(--mint);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #66e3c016;
+}
+.ioDesk .readyTitle {
+  font-size: 26px;
+  margin: 16px 0 2px;
+}
+.ioDesk .readyTitle + p {
+  font-size: 14px;
+}
+.ioDesk .primary,
+.ioDesk .secondary {
+  display: inline-flex;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 42px;
+  line-height: 1.3;
+}
+.ioDesk .primary {
+  background: var(--mint);
+  color: #092721;
+}
+.ioDesk button.primary:hover:not(:disabled) {
+  background: #8df3d6;
+  color: #072922;
+}
+.ioDesk .secondary {
+  background: #1e2c3b;
+  color: #deebf6;
+  border: 1px solid #334659;
+}
+.ioDesk .run {
+  width: 100%;
+  height: 50px;
+  margin: 21px 0 25px;
+  font-size: 16px;
+}
+.ioDesk .run svg {
+  width: 16px;
+}
+.ioDesk .ready {
+  border-top: 1px solid var(--edge);
+  padding-top: 22px;
+}
+.ioDesk .stage {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+  margin: 24px 0;
+}
+.ioDesk .stageIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #1e2c3b;
+  width: 35px;
+  height: 35px;
+  color: #b0c6d8;
+  border: 1px solid #2b3e50;
+  border-radius: 11px;
+}
+.ioDesk .stage p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.ioDesk .stage:not(:last-of-type):after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  border-left: 1px dashed #40546b;
+  top: 41px;
+  bottom: -18px;
+}
+.ioDesk .privacy {
+  border-top: 1px solid var(--edge);
+  display: flex;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+  padding-top: 18px;
+}
+.ioDesk .privacy svg,
+.ioDesk .textLink {
+  color: var(--mint);
+}
+.ioDesk .textLink {
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+.ioDesk .textLink svg {
+  width: 15px;
+  height: 15px;
+}
+.ioDesk .privacy .textLink {
+  font-size: 12px;
+}
+.ioDesk .processing {
+  font-size: 18px;
+  color: var(--mint);
+  font-weight: 550;
+}
+.ioDesk .timeline .stageIcon {
+  color: var(--mint);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+.ioDesk .timeline .stage:after {
+  left: 13px;
+  top: 33px;
+}
+.ioDesk .timeline .stage > div:last-child {
+  flex: 1;
+}
+.ioDesk time {
+  float: right;
+  color: var(--muted);
+  font: 11px/1.8 monospace;
+}
+.ioDesk .spin {
+  animation: ioSpin 1s linear infinite;
+}
+@keyframes ioSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ioDesk .Approved,
+.ioDesk .pass {
+  --tone: var(--mint);
+}
+.ioDesk .Held,
+.ioDesk .hold {
+  --tone: var(--amber);
+}
+.ioDesk .Rejected,
+.ioDesk .Failed,
+.ioDesk .block {
+  --tone: var(--red);
+}
+.ioDesk .badge {
+  border-radius: 7px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ioDesk .badge svg {
+  width: 15px;
+  height: 15px;
+}
+.ioDesk .resultHead .textLink {
+  margin-left: auto;
+}
+.ioDesk .resultbuttons {
+  margin-top: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ioDesk .resultbuttons .primary {
+  flex-grow: 1;
+}
+.ioDesk .resultbuttons .primary span {
+  font-size: 12px;
+}
+.ioDesk .resultbuttons .secondary {
+  font-size: 12px;
+  padding: 8px 12px;
+  min-height: 34px;
+}
+.ioDesk .tabs {
+  display: flex;
+  border-bottom: 1px solid var(--edge);
+  gap: 14px;
+  margin: 11px 0 18px;
+}
+.ioDesk .tabs button {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 11px 3px;
+  font-weight: 550;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.ioDesk .tabs button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.ioDesk .invoiceLine,
+.ioDesk .balance > div,
+.ioDesk .fieldrow,
+.ioDesk .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ioDesk .invoiceLine > span {
+  font-weight: 550;
+}
+.ioDesk .invoiceLine .amount {
+  font-size: 18px;
+  color: var(--mint);
+  font-weight: 600;
+  opacity: 1;
+  flex: none;
+}
+.ioDesk .balance {
+  margin: 16px 0;
+  background: #0d1621;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 15px;
+}
+.ioDesk .balance > div {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ioDesk .balance strong {
+  color: var(--text);
+  font-size: 14px;
+}
+.ioDesk .balanceValues {
+  padding: 12px 0;
+}
+.ioDesk .balanceValues span:last-child {
+  text-align: right;
+}
+.ioDesk .balanceValues b {
+  display: block;
+  font-size: 20px;
+  color: var(--text);
+  margin-top: 3px;
+  letter-spacing: -0.7px;
+}
+.ioDesk .balance .meter {
+  display: flex;
+  height: 6px;
+  border-radius: 4px;
+  background: #25354a;
+  overflow: hidden;
+  gap: 0;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+.ioDesk .meter i,
+.ioDesk .meter b {
+  height: 100%;
+  background: #8197b2;
+}
+.ioDesk .meter b {
+  background: var(--mint);
+}
+.ioDesk .balance .related {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  border-top: 1px solid var(--edge);
+  padding-top: 9px;
+}
+.ioDesk .related button {
+  font-weight: 550;
+  color: var(--mint);
+}
+.ioDesk .action {
+  border-left: 2px solid var(--tone);
+  padding-left: 12px;
+  margin: 16px 0;
+}
+.ioDesk .action strong {
+  color: var(--tone);
+  font-size: 13px;
+}
+.ioDesk .action p {
+  margin-top: 3px;
+  color: #c6d3e0;
+}
+.ioDesk details {
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.ioDesk summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+  font-size: 13px;
+}
+.ioDesk summary span {
+  color: var(--tone, var(--muted));
+}
+.ioDesk summary > svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.ioDesk details[open] summary > svg:last-child {
+  transform: rotate(90deg);
+}
+.ioDesk details p {
+  margin-top: 7px;
+  font-size: 12px;
+}
+.ioDesk .fieldrow,
+.ioDesk .item {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+}
+.ioDesk .fieldrow > span {
+  flex: none;
+  color: var(--muted);
+}
+.ioDesk .fieldrow > div {
+  text-align: right;
+}
+.ioDesk .fieldrow button,
+.ioDesk .item span:last-child {
+  color: var(--mint);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.ioDesk .fieldrow .chosen {
+  background: #1c423c;
+  outline: 3px solid #1c423c;
+}
+.ioDesk .item {
+  display: flex;
+  width: 100%;
+  border-radius: 0;
+  text-align: left;
+  flex-wrap: wrap;
+}
+.ioDesk .item span:last-child {
+  gap: 6px;
+}
+.ioDesk .item svg,
+.ioDesk .fieldrow svg {
+  width: 14px;
+  height: 14px;
+}
+.ioDesk .excerpt {
+  background: #1b2b3c;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.ioDesk .records {
+  max-width: 1320px;
+  padding: 42px 28px 70px;
+  margin: auto;
+}
+.ioDesk .pageHead,
+.ioDesk .dialoghead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ioDesk .records h1 {
+  margin: 8px 0 6px;
+  font-size: 32px;
+}
+.ioDesk .filters {
+  justify-content: space-between;
+  margin: 24px 0 14px;
+}
+.ioDesk .summaryStats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 25px;
+  overflow: hidden;
+}
+.ioDesk .summaryStats button {
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 0;
+  border-right: 1px solid var(--edge);
+  border-bottom: 2px solid transparent;
+  padding: 18px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ioDesk .summaryStats button[aria-pressed="true"] {
+  background: #1e2d3c;
+  border-bottom-color: var(--tone, var(--mint));
+}
+.ioDesk .summaryStats strong {
+  font-size: 27px;
+  color: var(--tone, white);
+}
+.ioDesk .list {
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.ioDesk .tr {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.8fr 1.8fr 0.5fr 34px;
+  align-items: center;
+  gap: 18px;
+  min-height: 78px;
+  border-bottom: 1px solid var(--edge);
+  padding: 16px 22px;
+  overflow-wrap: anywhere;
+}
+.ioDesk .reviewlist .tr {
+  grid-template-columns: 1.4fr 0.6fr 0.7fr 2fr 1fr 34px;
+}
+.ioDesk .orderlist .tr {
+  grid-template-columns: 1.5fr 1fr 0.8fr 0.8fr 0.8fr 0.7fr;
+}
+.ioDesk .tr:last-child {
+  border: 0;
+}
+.ioDesk .tr.header {
+  background: #182432;
+  min-height: 40px;
+  padding-block: 13px;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.ioDesk .vendorLink {
+  display: block;
+  text-align: left;
+}
+.ioDesk .tr .open {
+  width: 32px;
+  height: 32px;
+  background: #223245;
+}
+.ioDesk .orderlist .textLink {
+  padding: 4px;
+}
+.ioDesk .modal {
+  padding: 26px;
+  width: min(440px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+  box-shadow: 0 22px 90px #0009;
+}
+.ioDesk .modal::backdrop {
+  background: #030912bb;
+  backdrop-filter: blur(5px);
+}
+.ioDesk .dialoghead {
+  margin-bottom: 12px;
+}
+.ioDesk .dialoghead h2,
+.ioDesk .manual h2 {
+  margin: 0 0 4px;
+}
+.ioDesk .modal .buttons {
+  margin-top: 18px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.ioDesk .modal > .primary {
+  margin-top: 20px;
+  width: 100%;
+}
+.ioDesk label {
+  display: block;
+  margin: 16px 0;
+  font-size: 13px;
+  color: #c0cedc;
+}
+.ioDesk :is(input, select, textarea):not([hidden]) {
+  display: block;
+  width: 100%;
+  background: #0c141e;
+  border: 1px solid #324458;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  border-radius: 8px;
+  margin-top: 6px;
+  min-width: 0;
+}
+.ioDesk input::file-selector-button {
+  color: var(--mint);
+  margin-right: 10px;
+  cursor: pointer;
+}
+.ioDesk textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.ioDesk .pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 14px;
+  margin-bottom: 12px;
+}
+.ioDesk .pairs label {
+  min-width: 0;
+  margin: 6px 0;
+}
+.ioDesk .search {
+  width: min(395px, 77%);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+.ioDesk .search input:not([hidden]) {
+  padding-left: 38px;
+  margin: 0;
+}
+.ioDesk .search > svg {
+  position: absolute;
+  left: 13px;
+}
+.ioDesk .notice,
+.ioDesk .alert {
+  background: #392d1f;
+  color: var(--amber);
+  padding: 10px 22px;
+  text-align: center;
+  font-size: 13px;
+}
+.ioDesk .drag {
+  position: absolute;
+  z-index: 8;
+  inset: 14px;
+  background: #0c2429f5;
+  border: 2px dashed var(--mint);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  border-radius: 18px;
+  pointer-events: none;
+}
+@media (min-width: 960px) and (max-height: 850px) {
+  .ioDesk .top {
+    height: 58px;
+  }
+  .ioDesk .work {
+    padding-block: 15px;
+  }
+  .ioDesk .inputs {
+    margin: 12px 0 6px;
+  }
+  .ioDesk .dropzone {
+    min-height: 68px;
+  }
+  .ioDesk .cases button {
+    padding: 8px 10px;
+  }
+  .ioDesk .book {
+    padding: 9px 10px;
+    margin-top: 10px;
+  }
+  .ioDesk .stage {
+    margin: 18px 0;
+  }
+  .ioDesk .output {
+    padding: 19px;
+  }
+  .ioDesk .paperwell {
+    padding-inline: 9%;
+  }
+}
+@media (max-width: 1160px) {
+  .ioDesk .work {
+    gap: 12px;
+    padding-inline: 14px;
+    grid-template-columns: 208px minmax(0, 1fr) 330px;
+  }
+  .ioDesk .cases button {
+    padding-inline: 6px;
+    gap: 8px;
+  }
+  .ioDesk .top {
+    padding-inline: 16px;
+  }
+  .ioDesk .top nav button {
+    padding: 9px 10px;
+  }
+  .ioDesk .right a {
+    display: none;
+  }
+  .ioDesk .bar {
+    padding-inline: 9px;
+  }
+  .ioDesk .sequence button {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .ioDesk .tr,
+  .ioDesk .orderlist .tr,
+  .ioDesk .reviewlist .tr {
+    gap: 12px;
+    padding: 15px;
+  }
+  .ioDesk .paperwell {
+    padding: 14px;
+  }
+}
+@media (max-width: 959px) {
+  .ioDesk .content {
+    scroll-padding-block: 12px;
+  }
+  .ioDesk .work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.94fr);
+    height: auto;
+    min-height: 0;
+    gap: 16px;
+    padding: 18px;
+  }
+  .ioDesk .work aside {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "heading upload book" "samples samples samples";
+    align-items: center;
+    gap: 15px;
+    padding: 0;
+    overflow: visible;
+  }
+  .ioDesk .asideHead {
+    grid-area: heading;
+  }
+  .ioDesk .work aside > .eyebrow {
+    display: none;
+  }
+  .ioDesk .inputs {
+    grid-area: upload;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .ioDesk .dropzone,
+  .ioDesk .manualBtn,
+  .ioDesk .book {
+    padding: 11px 12px;
+    min-height: 42px;
+    width: auto;
+    margin: 0;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .ioDesk .book {
+    grid-area: book;
+  }
+  .ioDesk .dropzone svg,
+  .ioDesk .book svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ioDesk .inputs small,
+  .ioDesk .book small,
+  .ioDesk .cases small,
+  .ioDesk .cases button > :last-child {
+    display: none;
+  }
+  .ioDesk .cases {
+    grid-area: samples;
+    display: flex;
+    overflow: auto;
+    gap: 6px;
+    margin: 0;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+  }
+  .ioDesk .cases button {
+    flex: none;
+    width: auto;
+    background: var(--plate);
+    font-size: 13px;
+    padding: 10px;
+  }
+  .ioDesk .cases svg {
+    width: 15px;
+    height: 15px;
+  }
+  .ioDesk .sourceWrap {
+    height: min(80vh, 680px);
+  }
+  .ioDesk .work .output {
+    height: auto;
+    min-height: 460px;
+    overflow: visible;
+  }
+  .ioDesk .work .manual {
+    padding: 16px;
+  }
+  .ioDesk .paperwell {
+    padding: 12px 5%;
+  }
+  .ioDesk .records {
+    padding: 22px 16px;
+  }
+  .ioDesk .summaryStats button {
+    padding: 12px 9px;
+  }
+  .ioDesk .tr.header {
+    display: none;
+  }
+  .ioDesk .tr:not(.header) {
+    grid-template-columns: 1fr auto auto;
+    position: relative;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .ioDesk .tr .open {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+  }
+  .ioDesk .tr:not(.header) > :nth-child(4),
+  .ioDesk .tr:not(.header) > :nth-child(5) {
+    grid-column: 1/-1;
+    padding-right: 32px;
+  }
+  .ioDesk .orderlist .tr:not(.header) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ioDesk .orderlist .tr:not(.header) > span:nth-child(4),
+  .ioDesk .orderlist .tr:not(.header) > strong:nth-child(5) {
+    grid-column: auto;
+    padding: 0;
+  }
+  .ioDesk .orderlist .tr > :nth-child(3):before {
+    content: "Order value";
+    display: block;
+    color: var(--muted);
+  }
+  .ioDesk .orderlist .tr > :nth-child(4):before {
+    content: "Used";
+    display: block;
+    color: var(--muted);
+  }
+  .ioDesk .orderlist .tr > :nth-child(5):before {
+    content: "Remaining";
+    display: block;
+    color: var(--muted);
+  }
+  .ioDesk .buttons {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .ioDesk .top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    height: auto;
+    padding: 10px 12px 9px;
+  }
+  .ioDesk .brand {
+    font-size: 19px;
+  }
+  .ioDesk .brand span:first-child {
+    width: 29px;
+    height: 29px;
+  }
+  .ioDesk .brand span:first-child svg {
+    width: 19px;
+  }
+  .ioDesk .top nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 2px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ioDesk .top nav button {
+    font-size: 13px;
+    padding: 10px 1px;
+    gap: 4px;
+  }
+  .ioDesk .top nav svg {
+    display: none;
+  }
+  .ioDesk .work {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 14px 12px 40px;
+  }
+  .ioDesk .work aside {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "upload book" "samples samples";
+    gap: 10px;
+  }
+  .ioDesk .asideHead {
+    display: none;
+  }
+  .ioDesk .work .book {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .ioDesk .work .book svg:last-child {
+    display: none;
+  }
+  .ioDesk .work .book svg:first-child {
+    width: 14px;
+  }
+  .ioDesk .dropzone,
+  .ioDesk .manualBtn {
+    font-size: 12px;
+    padding: 9px 7px;
+    gap: 5px;
+  }
+  .ioDesk .work .sourceWrap {
+    height: auto;
+  }
+  .ioDesk .work .sourcePane {
+    height: clamp(370px, 119vw, 600px);
+  }
+  .ioDesk .work .sourcePane:has(.sequence) {
+    height: clamp(420px, 131vw, 670px);
+  }
+  .ioDesk .bar {
+    height: 44px;
+  }
+  .ioDesk .bar.bottom {
+    height: auto;
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+  .ioDesk .output {
+    padding: 18px;
+  }
+  .ioDesk .output .readyTitle {
+    font-size: 21px;
+    margin: 9px 0 3px;
+  }
+  .ioDesk .run {
+    margin: 14px 0 18px;
+  }
+  .ioDesk .manual {
+    overflow: visible;
+  }
+  .ioDesk .stage {
+    margin: 17px 0;
+  }
+  .ioDesk .summaryStats button {
+    font-size: 11px;
+    padding: 10px 4px;
+    align-items: center;
+  }
+  .ioDesk .summaryStats strong {
+    font-size: 22px;
+  }
+  .ioDesk .filters {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .ioDesk .filters input:not([hidden]) {
+    font-size: 12px;
+  }
+  .ioDesk .records {
+    padding: 20px 12px;
+  }
+  .ioDesk .records h1 {
+    font-size: 26px;
+  }
+  .ioDesk .tr:not(.header) {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .ioDesk .badge {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .ioDesk .list .badge svg {
+    display: none;
+  }
+  .ioDesk .cases {
+    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ioDesk .cases button {
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 38px;
+    padding: 5px 2px;
+  }
+  .ioDesk .cases button > svg {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  .ioDesk .work .book svg,
+  .ioDesk .inputs .manualBtn svg {
+    display: none;
+  }
+  .ioDesk .top nav button {
+    font-size: 12px;
+  }
+  .ioDesk .cases button,
+  .ioDesk .dropzone,
+  .ioDesk .manualBtn,
+  .ioDesk .work .book {
+    font-size: 11px;
+  }
+  .ioDesk .bar {
+    gap: 1px;
+  }
+  .ioDesk .manual .pairs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ioDesk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
